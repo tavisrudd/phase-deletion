@@ -1,0 +1,83 @@
+\ReaderSymbol{sec:message}{x}{Sender's input}{Binary vector}{The string encoded in the computational basis.}{}{sec:message}
+\ReaderSymbol{sec:message}{y}{Second input}{Binary vector}{A string compared with the first input using the same circuit.}{}{sec:message}
+\ReaderSymbol{sec:message}{n}{Input length}{Integer}{Number of classical input bits, excluding extra zero wires.}{}{sec:message}
+\ReaderSymbol{sec:message}{\mathbb F_2}{Binary field}{Field}{The two elements are zero and one. Addition is exclusive OR.}{}{sec:message}
+\ReaderSymbol{sec:message}{b}{Message length}{Integer}{Number of transmitted qubits and an upper bound on the number of parity bits.}{}{sec:message}
+\ReaderSymbol{sec:message}{\rho_x}{Quantum message}{Density matrix}{The state on the transmitted wires for input $x$, after tracing out all other wires.}{}{sec:message}
+\ReaderSymbol{sec:message}{\rho_y}{Second message}{Density matrix}{The transmitted state for input $y$.}{}{thm:common-syndrome}
+\ReaderSymbol{sec:message}{H}{Hadamard}{Gate}{Interchanges the computational and sign bases on one qubit.}{}{sec:message}
+\ReaderSymbol{sec:message}{S}{Clifford phase}{Gate}{Multiplies the one component by the imaginary unit. It remains in the circuit after deletion.}{}{sec:message}
+\ReaderSymbol{sec:message}{i}{Imaginary unit}{Complex number}{The square root of minus one with positive imaginary part.}{}{sec:message}
+\ReaderSymbol{sec:message}{p}{Phase prime}{Odd prime}{The common prime underlying all added diagonal gates.}{}{sec:message}
+\ReaderSymbol{sec:message}{k}{Order exponent}{Positive integer}{The exponent in the common prime power.}{}{sec:message}
+\ReaderSymbol{sec:message}{q}{Common phase order}{Odd prime power}{Every added diagonal entry raised to this power equals one.}{}{sec:message}
+\ReaderSymbol{sec:message}{M}{Classical encoder}{Binary matrix}{Its rows specify which input bits to add modulo two. The same matrix serves all receivers.}{}{thm:common-syndrome}
+\ReaderSymbol{sec:message}{A}{Side information}{Binary matrix}{Maps the input to the linear side information of one receiver.}{}{sec:decoding}
+\ReaderSymbol{sec:message}{D}{Demand}{Binary matrix}{Maps the input to the requested linear function.}{}{sec:decoding}
+\ReaderSymbol{sec:message}{T_j}{Phase gate}{One-qubit unitary}{Leaves zero fixed and multiplies the one component by the standard primitive root of order $j$.}{}{sec:context}
+\ReaderSymbol{sec:message}{j}{Gate order}{Positive integer}{Order of the diagonal phase gate.}{}{sec:context}
+\ReaderSymbol{sec:deletion}{\zeta}{Original phase}{Complex number}{The standard primitive root of order $q$.}{}{sec:deletion}
+\ReaderSymbol{sec:deletion}{z}{Phase variable}{Indeterminate}{Setting it to the primitive root gives the original circuit. Setting it to one deletes the added gates.}{}{sec:deletion}
+\ReaderSymbol{sec:deletion}{a}{Entry exponent}{Integer}{Power of the phase variable specifying one diagonal entry.}{}{sec:deletion}
+\ReaderSymbol{sec:deletion}{P}{Scalar test}{Laurent polynomial}{Its value at one is a signed power of two.}{}{lem:zero}
+\ReaderSymbol{sec:deletion}{\mathbb Z}{Integers}{Ring}{Base ring before adjoining the imaginary unit and inverting two.}{}{lem:zero}
+\ReaderSymbol{sec:deletion}{\Phi_q}{Cyclotomic polynomial}{Integer polynomial}{The monic minimal polynomial of the chosen primitive root. Its value at one is the phase prime.}{}{lem:zero}
+\ReaderSymbol{sec:deletion}{j}{Summation index}{Integer}{Counts the terms from zero through one less than the prime.}{}{lem:zero}
+\ReaderSymbol{sec:deletion}{h}{Hadamard count}{Integer}{Number of Hadamard gates in the circuit. Each contributes a factor of one half in a paired path.}{}{sec:deletion}
+\ReaderSymbol{sec:deletion}{W}{Deleted circuit}{Clifford unitary}{The full circuit on all wires after the added diagonal gates are removed.}{}{sec:signs}
+\ReaderSymbol{sec:deletion}{N}{Circuit width}{Integer}{Total number of wires including the zero ancillas.}{}{sec:signs}
+\ReaderSymbol{sec:deletion}{B}{Message register}{Set of wires}{The fixed set of transmitted output wires.}{}{sec:signs}
+\ReaderSymbol{sec:deletion}{X}{Pauli bit flip}{One-qubit operator}{Interchanges the two computational basis states.}{}{sec:signs}
+\ReaderSymbol{sec:deletion}{Z}{Pauli sign flip}{One-qubit operator}{Fixes zero and negates the one basis state.}{}{sec:signs}
+\ReaderSymbol{sec:deletion}{u}{Wire selection}{Binary vector}{A one marks a wire on which to apply the Pauli sign flip.}{}{sec:signs}
+\ReaderSymbol{sec:deletion}{u_0}{Input restriction}{Binary vector}{The first $n$ bits of the wire selection. These alone determine its sign on the input.}{}{sec:signs}
+\ReaderSymbol{sec:deletion}{U}{Supported products}{Binary subspace}{Selections whose sign flips propagate to operators supported on the transmitted wires.}{}{sec:signs}
+\ReaderSymbol{sec:deletion}{r}{Supported dimension}{Integer}{Dimension of the selection space before dependent input parities are removed.}{}{sec:signs}
+\ReaderSymbol{sec:deletion}{R_u}{Restricted Pauli}{Hermitian operator}{The propagated product on the transmitted wires, with its sign.}{}{sec:signs}
+\ReaderSymbol{sec:deletion}{L}{Description length}{Word count}{Includes the explicit wire list and phase tables.}{}{prop:extraction}
+\ReaderSymbol{sec:deletion}{g}{Clifford count}{Integer}{Number of elementary gates left after deletion.}{}{prop:extraction}
+\ReaderSymbol{sec:deletion}{J}{Bit-flip block}{Binary matrix}{Rows give the bit-flip labels of the pulled-back output generators.}{}{prop:extraction}
+\ReaderSymbol{sec:deletion}{K}{Sign-flip block}{Binary matrix}{Rows give the sign-flip labels of the same pulled-back generators.}{}{prop:extraction}
+\ReaderSymbol{sec:deletion}{E}{Kernel basis}{Binary matrix}{Its rows specify independent products with vanishing bit-flip labels.}{}{prop:extraction}
+\ReaderSymbol{sec:deletion}{F}{Trace overlap}{Laurent polynomial}{For unit phases this vanishes precisely when the two messages have orthogonal supports.}{}{sec:deletion}
+\ReaderSymbol{sec:deletion}{G}{Squared distance}{Laurent polynomial}{On the unit circle this is the squared Hilbert--Schmidt distance of the two states.}{}{sec:deletion}
+\ReaderSymbol{sec:gates}{a}{First control}{Bit}{First input of the three-bit phase identity.}{}{cor:toffoli}
+\ReaderSymbol{sec:gates}{c}{Second control}{Bit}{Second input of the three-bit phase identity.}{}{cor:toffoli}
+\ReaderSymbol{sec:gates}{d}{Target}{Bit}{Third input of the phase identity, on the wire conjugated by Hadamards.}{}{cor:toffoli}
+\ReaderSymbol{sec:loss}{V}{Original encoder}{Isometry}{Maps the quantum input to all output wires with the ancillas initialized to zero.}{}{sec:loss}
+\ReaderSymbol{sec:loss}{W_0}{Deleted encoder}{Isometry}{The Clifford circuit restricted to inputs with all ancillas zero.}{}{sec:loss}
+\ReaderSymbol{sec:loss}{A}{Lost register}{Set of wires}{The output wires erased before recovery.}{}{sec:loss}
+\ReaderSymbol{sec:loss}{P}{Lost-register operator}{Linear operator}{An arbitrary operator on the erased wires.}{}{sec:loss}
+\ReaderSymbol{sec:loss}{I}{Identity}{Linear operator}{Acts on the wires outside the erased set.}{}{sec:loss}
+\ReaderSymbol{sec:loss}{\mathcal L_A}{Compression map}{Encoder-dependent map}{Pulls operators on the erased wires back to the input space of the chosen encoder.}{}{sec:loss}
+\ReaderSymbol{sec:loss}{Y}{Pauli Y}{One-qubit operator}{The product of the bit flip and sign flip multiplied by the imaginary unit. Its expectation on zero vanishes.}{}{cor:erasures}
+\ReaderUse{sec:deletion}{sec:message}{x}
+\ReaderUse{sec:deletion}{sec:message}{y}
+\ReaderUse{sec:deletion}{sec:message}{n}
+\ReaderUse{sec:deletion}{sec:message}{b}
+\ReaderUse{sec:deletion}{sec:message}{\rho_x}
+\ReaderUse{sec:deletion}{sec:message}{\rho_y}
+\ReaderUse{sec:deletion}{sec:message}{S}
+\ReaderUse{sec:deletion}{sec:message}{i}
+\ReaderUse{sec:deletion}{sec:message}{p}
+\ReaderUse{sec:deletion}{sec:message}{k}
+\ReaderUse{sec:deletion}{sec:message}{q}
+\ReaderUse{sec:deletion}{sec:message}{M}
+\ReaderUse{sec:deletion}{sec:message}{\mathbb F_2}
+\ReaderUse{sec:gates}{sec:message}{\mathbb F_2}
+\ReaderUse{sec:gates}{sec:message}{H}
+\ReaderUse{sec:gates}{sec:message}{S}
+\ReaderUse{sec:gates}{sec:message}{q}
+\ReaderUse{sec:gates}{sec:deletion}{X}
+\ReaderUse{sec:loss}{sec:deletion}{X}
+\ReaderSymbol{sec:message}{\pi}{Circle constant}{Real number}{Half the angle of one full turn in radians.}{}{sec:context}
+\ReaderUse{sec:deletion}{sec:message}{\pi}
+\ReaderSymbol{sec:message}{T_{12}}{Order-twelve phase}{Gate}{The one component acquires a phase of angle $\pi/6$.}{}{sec:context}
+\ReaderSymbol{sec:message}{T_{24}}{Order-twenty-four phase}{Gate}{The one component acquires a phase of angle $\pi/12$.}{}{sec:context}
+\ReaderUse{sec:gates}{sec:message}{T_{12}}
+\ReaderUse{sec:gates}{sec:message}{T_{24}}
+\ReaderSymbol{sec:gates}{T_8}{Order-eight phase}{Gate}{The cube of the order-twenty-four phase used in the Toffoli construction.}{}{cor:toffoli}
+\ReaderSymbol{sec:gates}{T_3}{Order-three phase}{Gate}{Together with the Clifford phase it generates the order-twelve phase.}{}{cor:toffoli}
+\ReaderSymbol{sec:deletion}{O}{Asymptotic upper bound}{Complexity notation}{Bounds the cost up to a constant factor in the stated word model.}{}{prop:extraction}
+\ReaderSymbol{sec:deletion}{\dagger}{Adjoint}{Operation}{The conjugate transpose of a matrix.}{}{sec:signs}
+\ReaderUse{sec:loss}{sec:deletion}{\dagger}

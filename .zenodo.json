@@ -1,0 +1,22 @@
+{
+  "title": "Linear Broadcasts from Quantum Circuits with Odd Prime-Power Phases",
+  "description": "A sender encodes a binary string in a quantum message using a fixed Clifford circuit augmented by diagonal gates. Suppose the orders of all added gates divide a common odd prime power. We prove that one list of parities serves every receiver who can decode a function without error given classical side information. The list costs at most one bit per transmitted qubit and agrees on inputs with identical messages. We extract it in polynomial time by deleting the added gates and tracking Pauli operators. This rules out exact Toffoli synthesis with Clifford gates and the single-qubit phase gate of order twelve, even with clean ancillas. This gate factors into a Clifford phase and a phase of order three. For coherent encoders the same deletion preserves every exactly correctable erasure pattern.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "quantum circuits",
+    "index coding",
+    "zero-error communication",
+    "stabilizer codes",
+    "quantum error correction"
+  ]
+}

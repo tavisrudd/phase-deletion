@@ -1,0 +1,27 @@
+{
+  "context": "Can one broadcast serve receivers who know different things and ask different questions? For a fixed Clifford circuit with extra diagonal gates whose orders divide a common odd prime power, the sender can replace the quantum message with a list of parities before learning anyone’s question.",
+  "results": [
+    [
+      "thm:common-syndrome",
+      "One list of parities serves every receiver, at most one bit per transmitted qubit."
+    ],
+    [
+      "cor:erasures",
+      "One Clifford encoder preserves every correctable pattern of lost qubits."
+    ]
+  ],
+  "matters": [
+    "Try the [three-bit puzzle](result:ex:decoding). You know whether the last two bits agree. The sender tells you whether the first two agree. That settles whether the first and third agree. The theorem gives one message that preserves every such certain answer.",
+    "Even the information a sender leaves out matters. In the [AND example](result:ex:and), sending both bits lets you compute AND. Sending just the answer would make 00, 01 and 10 look identical. Any parity that agrees on those three inputs also agrees on 11. This obstruction [rules out exact Toffoli synthesis](result:cor:toffoli) with Clifford gates and the single-qubit phase gate of order twelve, even with clean ancillas."
+  ],
+  "related": [
+    {
+      "paper": "transversal-survival",
+      "relation": "How many more sites can be lost before recovery fails? The same erasure criterion gives a distance that controls how much of a stabilizer code survives a sequence of gates."
+    }
+  ],
+  "figure": {
+    "title": "Which inputs must stay together?",
+    "text": "The sender can run either circuit on the same input. Start with 000 and 001. Why does their identical message force 100 and 101 together too? Then compare 100 with 111."
+  }
+}

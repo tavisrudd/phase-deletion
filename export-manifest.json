@@ -1,0 +1,210 @@
+{
+  "content_sha256": "6b835866dd1511d7081fcd539a4808d3e68aae90de49e8965f82970584032315",
+  "excluded_path_count": 3,
+  "excluded_release_outputs": [],
+  "excluded_symlinks": [],
+  "files": [
+    {
+      "bytes": 108,
+      "mode": "100644",
+      "path": ".gitignore",
+      "role": "export-support",
+      "sha256": "8aec252fe1e8e2a04924eeac30581deea8368b151c9e82d6601a1d6393be8b27",
+      "source_blob": null
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": ".nojekyll",
+      "role": "export-support",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_blob": null
+    },
+    {
+      "bytes": 1322,
+      "mode": "100644",
+      "path": ".zenodo.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "1988c4aecf264b8e1769b988e6e4c5637c3259bb456c5fd637436ea639b2d4c7",
+      "source_blob": "15b1c8dd601b3a87bb21ce95db7810becea6c8e8"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "LICENSE",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "55bd30dbbfb4a62d77bfd74a183e68ac3fa392c12802e0b56ad02613b9248d7c",
+      "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
+    },
+    {
+      "bytes": 1209,
+      "mode": "100644",
+      "path": "Makefile",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "8b96b7f7c21df9bd0d971a300461e2bc701fcb857ffcd14c5add272552507adb",
+      "source_blob": "069a9eb7d8379d8dafb1b8db2e29e768cc4a569c"
+    },
+    {
+      "bytes": 422,
+      "mode": "100644",
+      "path": "PROVENANCE.md",
+      "role": "provenance",
+      "sha256": "e9447bdc710aaf44b6e16a4c352f1ad96837ff22f1820d9c2460b8de0c2bcb35",
+      "source_blob": null
+    },
+    {
+      "bytes": 2737,
+      "mode": "100644",
+      "path": "README.md",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "767f4ce7fca47bbb6b8c296beb28625ccf0eae05bb5d8e2131ac3309dca0a79e",
+      "source_blob": "ccc6ec14af34731da1f2e81c7745d7eb1c9e4afe"
+    },
+    {
+      "bytes": 567,
+      "mode": "100644",
+      "path": "flake.lock",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "9ae203c10f2e27ff1a11363a02ac43747d9766f8f17c975b5d825ed480d120cc",
+      "source_blob": "c06115a1e8e270fb2772ce0ef216d75ab95e492f"
+    },
+    {
+      "bytes": 712,
+      "mode": "100644",
+      "path": "flake.nix",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "2afbd42b18a31829a15c6edde2bdccb5998c2e26343a97a86d8e3260a26aed6b",
+      "source_blob": "13a7c66c925c3dcd78bd041be9fe9580fd0c20a4"
+    },
+    {
+      "bytes": 1024,
+      "mode": "100644",
+      "path": "interactive/atlas.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "a6fa7a72806b6cba71dde7ee9505c37745cf33d4f633c401b8139e2b2bc262bd",
+      "source_blob": "e42c06e24ac2b2d6f152c103a475c22b82f2f889"
+    },
+    {
+      "bytes": 643,
+      "mode": "100644",
+      "path": "interactive/decoding.html",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "d64cfda512364f48774f3f0e89ef7a8c6e4a4ec97613f6e03faa377b7d43fd93",
+      "source_blob": "c73faa1630df0fedb68f43ad595e85ac1cfb59b8"
+    },
+    {
+      "bytes": 741,
+      "mode": "100644",
+      "path": "interactive/figure.html",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "55c1359f775d738086cc87fd8b152efebd494a97f60a6e77b3436bf8d2deda97",
+      "source_blob": "f8a31c7e34eed57f0745f793b79511b11208540d"
+    },
+    {
+      "bytes": 11257,
+      "mode": "100644",
+      "path": "interactive/figure.js",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "c6814997539bab757c1e07255ea6a74d1893c326d57c3c447077105b36549629",
+      "source_blob": "99a4ef1d037d9d98d723b9baff3ca0c44708dbd3"
+    },
+    {
+      "bytes": 3637,
+      "mode": "100644",
+      "path": "interactive/flow.js",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "54a44017b02564386cdac135d120feb9348db5518eabe2afe1483eec643461ef",
+      "source_blob": "fd7a4624487106874bcca834060d997d12260bf0"
+    },
+    {
+      "bytes": 507,
+      "mode": "100644",
+      "path": "interactive/shared/figure_type.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "10f1df2ca0ab74cdf1c5cff57feb190cab3e9199d99537f64984cb47df2a3a25",
+      "source_blob": "1a2e71b113d44f8bf459077ea1dd00f3d3379236"
+    },
+    {
+      "bytes": 1067,
+      "mode": "100644",
+      "path": "interactive/shared/figure_type.js",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "8863346fc486e57f2e7918aca82b59ac1cacde5f09d1fb37702b4a61bd190b83",
+      "source_blob": "e1c72c955e27b15bce854367f443143c717cd137"
+    },
+    {
+      "bytes": 540,
+      "mode": "100644",
+      "path": "interactive/shared/palette.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "96f74633a21657ad0e4bbdb248c4d79bb40ab49e3831dad8d1388fb273620015",
+      "source_blob": "52b3f9e7e87444405c9e8c2b913903e1967f8ba1"
+    },
+    {
+      "bytes": 277225,
+      "mode": "100644",
+      "path": "main.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "85688e6ad8c43dc5630e14900357cc9eff2d2173b6c1814b42376528aab2366d",
+      "source_blob": "f84f7fa8aa06e88e771c8d3f8c492c7399de72fa"
+    },
+    {
+      "bytes": 20743,
+      "mode": "100644",
+      "path": "main.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "50e5d199e80c488f50479aba7f95651751e84b1c8fcb15cb919e08b25f103033",
+      "source_blob": "e6d415a720204470a96c028674030d5e3db4238b"
+    },
+    {
+      "bytes": 9405,
+      "mode": "100644",
+      "path": "notation/symbols.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4abc74b00016c105f95e673e2c2a068d8821a39d93ff0d16d903720d61c332e6",
+      "source_blob": "4939b275d3467b0ad48424a8f180905aee3d11e0"
+    },
+    {
+      "bytes": 1813,
+      "mode": "100644",
+      "path": "overview.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "98587ea3791effd3309e325df347eef599ed23c0ca9cbe8ce85b3538e8b2f078",
+      "source_blob": "c71bbb51c83a33c4101e064717bea637be9e994a"
+    },
+    {
+      "bytes": 1755,
+      "mode": "100644",
+      "path": "reader-annotations.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4f43baf6581ea30075e343a3bafb6328b751c1ca16d27b322fb1e81a150cabc6",
+      "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
+    }
+  ],
+  "github": "tavisrudd/phase-deletion",
+  "main_sources": [
+    "main.tex"
+  ],
+  "manifest_self_excluded": true,
+  "repository": "phase-deletion",
+  "schema_version": 1
+}

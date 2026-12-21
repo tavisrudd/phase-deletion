@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Tavis Rudd},pdftitle={Linear Broadcasts from Quantum Circuits with Odd Prime-Power Phases}}
+\numberwithin{equation}{section}
+\input{reader-annotations}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\title{Linear Broadcasts from Quantum Circuits with Odd Prime-Power Phases}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sender encodes a binary string in a quantum message using a fixed
+Clifford circuit augmented by diagonal gates. Suppose the orders of all
+added gates divide a common odd prime power. We prove that one list of
+parities serves every receiver who can decode a function without error
+given classical side information. The list costs at most one bit per
+transmitted qubit and agrees on inputs with identical messages.
+We extract it in polynomial time by deleting the added gates and tracking
+Pauli operators. This rules out exact Toffoli synthesis with Clifford
+gates and the single-qubit phase gate of order twelve, even with clean
+ancillas. This gate factors into a Clifford phase and a phase of order
+three. For coherent
+encoders the same deletion preserves every exactly correctable erasure pattern.
+\end{abstract}
+
+\section{One message for all receivers}\label{sec:message}
+
+Can a sender replace a quantum message by classical bits before learning
+what the receiver knows or wants to compute? Two inputs with perfectly
+distinguishable messages must get different strings. We ask also that
+inputs with identical messages get the same string. These requirements
+leave a choice for unequal states whose supports overlap.
+
+Let $x\in\mathbb F_2^n$ enter a fixed circuit in the computational basis.
+All additional qubits start in zero. The sender transmits a fixed set of
+$b$ output qubits and traces out the rest. Write $\rho_x$ for the
+transmitted density matrix. We allow Hadamard $H$, the phase gate
+$S=\operatorname{diag}(1,i)$ and controlled NOT, which generate the
+Clifford group up to scalar phases. We also allow diagonal gates of any
+arity interleaved with these generators. Fix an odd prime $p$ and a
+positive integer $k$. Every diagonal entry of every added gate must be
+a $q$th root of unity for the same $q=p^k$. Only the input state depends
+on $x$. There are no intermediate measurements or shared resources.
+
+\begin{theorem}[Common linear message]\label{thm:common-syndrome}
+There is a binary matrix $M$ with $n$ columns and at most $b$ rows
+such that for all inputs $x,y$,
+\[
+ \rho_x=\rho_y \ \Longrightarrow\ Mx=My,\qquad
+ \operatorname{Tr}(\rho_x\rho_y)=0 \ \Longrightarrow\ Mx\ne My .
+\]
+The circuit description alone suffices to compute $M$ in polynomial time.
+\end{theorem}\uses{lem:zero,lem:signs,prop:extraction}\ReaderInteractive{overlap}
+
+Delete the added gates, retaining $S$. The remaining Clifford circuit
+partitions inputs into classes with identical messages within each class
+and orthogonal messages between classes. Parities label the classes.
+Why do these labels still work for the original circuit? We test pairs of states by their trace overlap and squared
+Hilbert--Schmidt distance. Each test, when nonzero after deletion, is a power of
+two. A zero before deletion would force divisibility by the odd prime
+after clearing denominators.
+
+\begin{example}[Two ways to send AND]\label{ex:and}
+A receiver with no side information wants the AND of two bits.
+The middle column sends both inputs. The last sends the answer followed
+by a zero. Each string denotes a computational basis state.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Input & Both inputs & Padded answer\\
+\midrule
+00 & 00 & 00\\
+01 & 01 & 00\\
+10 & 10 & 00\\
+11 & 11 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+With one qubit, decoding AND would require $M$ to separate $11$ from
+the other three inputs. Their differences from $11$ exhaust the nonzero
+binary pairs. Thus $M$ would have trivial kernel and need two rows.
+
+With two qubits the middle column works. Can the sender prepare the
+last column? Equality of its first three messages would force both
+columns of $M$ to vanish. The fourth message would then have the same
+linear image, contradicting orthogonality.
+\end{example}\uses{thm:common-syndrome}
+
+\subsection{Decoding with side information}\label{sec:decoding}
+Consider one receiver at a time, with one copy of the message. Fix a
+value of the classical side information and two admissible inputs that
+require different answers. A measurement effect for the first answer has
+probability one on the first state and zero on the second. Since the
+effect and its complement are positive, the two supports lie in its
+eigenspaces for one and zero. Hence their trace overlap vanishes.
+
+By Theorem~\ref{thm:common-syndrome} the answer is a well-defined
+function of the side information and $Mx$. This holds simultaneously for
+every such demand, even on promised input sets. The decoders may differ.
+Preserving equality of individual messages alone gives no guarantee of
+secrecy for mixtures of inputs.
+
+The receiver must have the whole message. For example, a sender can
+encode two bits in the four Bell states by applying a Hadamard
+on the first wire and then a controlled NOT from the first to the second.
+Either wire alone is maximally mixed for every input. Both together
+reveal the input. A classical two-bit message allowing perfect recovery
+needs four disjoint nonempty sets of strings, hence four singletons.
+It cannot keep both individual bits independent of the input, even if
+the sender can randomize.
+
+For linear side information $Ax$ and demand $Dx$ on the whole input
+space, every vector killed by both $A$ and $M$ is killed by $D$.
+Thus each row of $D$ lies in the span of the rows of $A$ and $M$,
+giving a linear decoder. Conversely, controlled NOT gates compute any
+list of parities into clean outputs. For any fixed collection of
+functional demands the minimum qubit length in this model equals the
+minimum binary linear broadcast length with arbitrary decoders, at
+each block length. We make no efficiency claim for arbitrary decoders.
+
+\begin{example}[Which parity can the receiver recover?]\label{ex:decoding}
+On three input bits let the sender transmit the parity of the first two.
+A receiver who knows the parity of the last two can recover the parity
+of the first and third by adding the available bits. A receiver who
+knows only the second bit cannot do this. Inputs $000$ and $001$ give
+the same observations and different answers.
+
+More generally, write each parity as a three-bit mask with ones on the
+selected positions. For one transmitted and one known parity, the
+recoverable masks are zero, the two given masks and their sum.
+If the requested mask lies outside this span, there is a vector in the
+common kernel on which the request is one. This vector and zero witness
+the ambiguity.
+\end{example}\ReaderInteractive{decoding}
+
+\subsection{Relation to earlier work}\label{sec:context}
+The confusion graph joins inputs that some receiver must distinguish
+\cite[Definition 6]{Ong}. The matrix gives a proper colouring and also
+identifies every pair with equal transmitted states.
+Buhrman et al.\ proved that a Boolean function computed by a Clifford
+circuit is affine \cite[Corollary 1]{Buhrman}. Here the added gates
+can produce nonstabilizer states and the receiver can use any measurement.
+For instance, applying $H$ and then a phase of order three to a zero
+qubit produces an equal superposition whose relative phase is neither
+real nor purely imaginary. It is no Pauli eigenstate.
+
+Write $T_j=\operatorname{diag}(1,\exp(2\pi i/j))$ for a positive integer
+$j$. Forest et al.\ give the single-qubit ring characterization for
+$T_{12}$ in their angle convention $\pi/6$ \cite[Theorem 5.1]{Forest}.
+Dinh and Ross prove multiqubit synthesis over the corresponding ring
+for $T_{24}$ \cite[Theorem 7.7]{DinhRoss}. Dinh asks whether ancillas
+allow Toffoli synthesis with Clifford gates and $T_{12}$
+\cite[p.~41]{Dinh}. Corollary~\ref{cor:toffoli} gives a negative answer.
+
+\section{What survives deletion}\label{sec:deletion}
+
+Set $\zeta=\exp(2\pi i/q)$. In every added gate replace each diagonal
+entry $\zeta^a$ by $z^a$, with integer exponents. On the conjugate side
+use $z^{-a}$. On the unit circle this gives a family of circuits.
+The original occurs at $z=\zeta$ and deletion at $z=1$.
+
+\begin{lemma}[A test for zeros]\label{lem:zero}
+Let $P$ be a Laurent polynomial over $\mathbb Z[i,1/2]$. If $P(1)$
+is a signed integer power of two, then $P(\zeta)\ne0$.
+\end{lemma}
+\begin{proof}
+Multiply $P$ by the polynomial obtained by conjugating its coefficients
+and leaving $z$ fixed. The product has coefficients in $\mathbb Z[1/2]$.
+Clear negative exponents and denominators by multiplying by a power
+of $z$ and a power of two. The resulting integer polynomial still
+vanishes at $\zeta$ if $P$ does, and its value at one is a power of two.
+
+The minimal polynomial of $\zeta$ is
+\[
+ \Phi_q(z)=\sum_{j=0}^{p-1} z^{j p^{k-1}} .
+\]
+Indeed it vanishes at $\zeta$, and translating $z$ by one gives an
+Eisenstein polynomial at $p$. The constant term is $p$ and modulo $p$
+the translated polynomial is a monomial by the Frobenius identity.
+Division by the monic polynomial $\Phi_q$ leaves integer coefficients.
+A zero at $\zeta$ would therefore make the value at one divisible by
+$\Phi_q(1)=p$, a contradiction.
+\end{proof}
+
+Every path through the circuit contributes the same normalization
+$2^{-h/2}$ for $h$ Hadamard gates. In a density matrix each amplitude
+pairs with a conjugate amplitude, giving the factor $2^{-h}$.
+Consequently all entries of the reduced state $\rho_x(z)$ are Laurent
+polynomials over the ring in Lemma~\ref{lem:zero}.
+
+\subsection{The parities of the retained wires}\label{sec:signs}
+Write $W$ for the circuit after deletion, $N$ for its total width
+and $B$ for the set of transmitted wires. Order the inputs first.
+A Pauli label records on each wire whether an $X$ factor and a $Z$
+factor occur, ignoring scalar phases. Labels add over $\mathbb F_2$.
+For $u\in\mathbb F_2^N$ write $Z^u$ for the product of $Z$ on the
+selected wires, and let $u_0$ denote its first $n$ bits. Define
+\[
+ U=\{u\in\mathbb F_2^N: W Z^u W^\dagger
+                 \text{ acts trivially outside }B\},\qquad r=\dim U .
+\]
+For $u\in U$ let $R_u$ be the restriction of that conjugate to $B$,
+including its sign. For each vector in a basis of $U$ take its first
+$n$ bits as a row of $M$. Dependent rows may be dropped.
+
+\begin{lemma}[Signs on the message]\label{lem:signs}
+We have $r\le b$. The states $\rho_x(1)$ have purity $2^{r-b}$.
+They coincide for equal values of $Mx$ and have orthogonal supports
+for different values.
+\end{lemma}
+\begin{proof}
+Conjugation by $W$ maps labels injectively to labels. The image of $U$
+on $B$ consists of commuting Paulis, so it is isotropic for the
+nondegenerate symplectic commutation form on the $2b$ label bits.
+It lies in its orthogonal complement, giving $r\le 2b-r$.
+
+Expand the input projector as the product of its one-wire projectors.
+Tracing after conjugation kills every term acting nontrivially on any
+wire outside $B$. The remaining terms give
+\[
+ \rho_x(1)=2^{-b}\sum_{u\in U}(-1)^{u_0\cdot x} R_u .
+\]
+Distinct labels are orthogonal for the trace inner product, and each
+$R_u$ squares to the identity. This gives purity $2^r/2^b$ even if some
+basis rows were dropped. The basis parities determine all signs.
+If one differs, the two states are supported in opposite eigenspaces
+of the corresponding $R_u$, since each has expectation of modulus one.
+\end{proof}
+
+\begin{proposition}[Extraction cost]\label{prop:extraction}
+For an explicit circuit of length $L$ words with $g$ elementary Clifford
+gates on $N$ wires, the matrix can be computed in
+$O(L+gb+Nb^2)$ word operations. The working space is $O(Nb)$ words
+with reverse access to the gate records.
+\end{proposition}
+\begin{proof}
+Use address-sized words and one cell per binary entry. Scan the input
+including the wire list and phase tables, promised to contain exponents
+modulo $q$. An unindexed forward list can be indexed with $O(g)$ extra
+offsets. If $b=0$, return the empty matrix.
+
+Start with the $2b$ single-wire $X$ and $Z$ labels on $B$ and propagate
+them backwards through $W$. Each gate changes at most four bits in each
+row. A Hadamard swaps the two bits, $S$ adds the $X$ bit into the $Z$
+bit, and a controlled NOT adds the control's $X$ bit into the target's
+and the target's $Z$ bit into the control's.
+
+Place the resulting labels in a $2b$ by $2N$ array $[J\ K]$, with $X$
+bits first. Take a matrix $E$ whose rows form a basis of the left kernel
+of $J$. The rows of $EK$ form a basis of $U$, since pullback is injective and the combinations
+with no $X$ bits are precisely the pulled-back $Z$ products. Restrict
+to the first $n$ columns and take a row basis. Initialization costs
+$O(Nb)$, propagation costs $O(gb)$ and ordinary binary elimination
+and multiplication cost $O(Nb^2)$.
+\uses{lem:signs}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:common-syndrome}]
+Use the matrix from Proposition~\ref{prop:extraction}. For a fixed pair
+of inputs form the two Laurent polynomials
+\[
+ F(z)=\operatorname{Tr}(\rho_x(z)\rho_y(z)),\qquad
+ G(z)=\operatorname{Tr}((\rho_x(z)-\rho_y(z))^2).
+\]
+At $\zeta$, orthogonality makes $F$ vanish and equality makes $G$
+vanish. At one, Lemma~\ref{lem:signs} gives the entire comparison.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Linear messages & $F(1)$ & $G(1)$\\
+\midrule
+$Mx=My$ & $2^{r-b}$ & $0$\\
+$Mx\ne My$ & $0$ & $2^{r-b+1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each nonzero entry rules out a zero at $\zeta$ by Lemma~\ref{lem:zero}.
+Thus orthogonality excludes the first row and equality excludes the second.
+\end{proof}
+
+\section{Exact computation and synthesis}\label{sec:gates}
+
+\begin{corollary}[Classical outputs]\label{cor:affine}
+If measuring a fixed output register in the computational basis gives
+a deterministic string for every input, the resulting function is affine
+over $\mathbb F_2$. Every affine function can be obtained this way.
+\end{corollary}
+\begin{proof}
+Retain one output bit at a time. Distinct answers have orthogonal states,
+so each bit factors through at most one parity by
+Theorem~\ref{thm:common-syndrome}. A Boolean function of one bit is
+constant, the bit itself or its complement. Conversely, compute the
+parities into fresh wires and apply $X=HS^2H$ for the constant offsets.
+\uses{thm:common-syndrome}
+\end{proof}
+
+\begin{corollary}[Toffoli synthesis]\label{cor:toffoli}
+Clifford gates and $T_{12}$ cannot implement Toffoli exactly, even with
+arbitrarily many zero ancillas and discarded garbage. Clifford gates
+and $T_{24}$ suffice.
+\end{corollary}
+\begin{proof}
+Since $T_{12}=S^3T_3$, the first gate set meets the hypotheses with
+$q=3$. A zero target would give AND on the two controls, contrary to
+Corollary~\ref{cor:affine}. This argument imposes no condition on the
+final state of the ancillas.
+
+For the other direction $T_{24}^3=T_8$. For bits $a,c,d$, with
+$\oplus$ denoting addition modulo two, the integer identity
+\[
+ 4acd=a+c+d-(a\oplus c)-(a\oplus d)-(c\oplus d)
+                +(a\oplus c\oplus d)
+\]
+follows by expanding each parity. Compute the indicated parities,
+apply $T_8$ or its inverse according to the sign and uncompute.
+The resulting phase is $(-1)^{acd}$. Conjugation by $H$ on the
+third wire gives Toffoli.
+\uses{cor:affine}
+\end{proof}
+
+\section{Correcting a lost register}\label{sec:loss}
+
+Distinguishing basis states does not ensure recovery of a superposition.
+For instance, copying a computational label to an ancilla and losing the
+copy leaves the label intact but erases the off-diagonal entries of the
+input state. To treat quantum inputs we track all operators on the lost wires.
+
+Let $V$ be the encoding isometry of the
+original circuit with zero ancillas and all output wires retained.
+Let $W_0$ be the isometry after deletion. For a set of lost wires $A$
+consider the complex linear map
+\[
+ \mathcal L_A(V): P\longmapsto V^\dagger(P\otimes I)V ,
+\]
+where $P$ ranges over operators on $A$ and $I$ acts on its complement.
+Its image describes which expectation values can be read on the lost wires.
+
+\begin{corollary}[Erasure comparison]\label{cor:erasures}\ReaderCites{BKK}
+For every $A$,
+\[
+ \operatorname{rank}\mathcal L_A(V)\ \ge\ \operatorname{rank}\mathcal L_A(W_0).
+\]
+Consequently the single encoder $W_0$ corrects every erasure pattern
+that $V$ corrects exactly.
+\end{corollary}
+\begin{proof}
+In Hermitian Pauli bases each column after deletion is zero or a signed
+coordinate vector. Indeed, pull the Pauli back through the Clifford
+circuit and take its expectation on the zero ancillas only. A factor
+$X$ or $Y$ on an ancilla kills the term. Otherwise a signed logical
+Pauli remains. Taking one column for each occupied row gives a square
+minor of determinant $\pm1$ and size equal to the rank.
+
+Before deletion the corresponding matrix entries are Laurent polynomials
+of the kind used in Lemma~\ref{lem:zero}. Extracting a Pauli coefficient
+by normalized trace introduces only a power of two in the denominator.
+The determinant of that minor therefore remains nonzero in the original
+circuit, proving the inequality.
+
+For erasure of $A$, the products of adjoint Kraus operators with Kraus
+operators span all operators on $A$ tensored with the identity elsewhere.
+Indeed the partial trace has one Kraus operator for each basis bra on $A$.
+One may insert a fixed zero state on the lost wires to keep the output
+space unchanged. The exact correction criterion \cite[Theorem 9 and Corollary 10]{BKK}
+requires their compressions to commute with every logical operator,
+equivalently to be scalar. Since the identity is in the image, this is
+exactly rank one. The recovery operation may change with the encoder.
+\uses{lem:zero}
+\end{proof}
+
+\section{Conclusion and the case of two odd primes}\label{sec:question}
+
+Deletion puts identical messages in the same coset and perfectly
+distinguishable messages in different cosets. This preserves every
+certain answer. For quantum inputs, every correctable loss remains
+correctable, though the recovery may change.
+
+On the Clifford circuit both scalar tests give signed powers of two.
+A zero before deletion would make the common odd prime divide a power
+of two after clearing denominators. For two distinct primes the
+cyclotomic polynomial of their product equals one at one, so this
+argument fails. Can a fixed Clifford circuit with diagonal gates of
+orders three and five compute AND exactly on one output qubit with
+arbitrarily many zero ancillas and all other outputs discarded?
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begin{thebibliography}{99}
+\bibitem{BKK}
+C\'edric B\'eny, Achim Kempf and David W. Kribs,
+\emph{Quantum Error Correction of Observables},
+\href{https://arxiv.org/abs/0705.1574v1}{arXiv preprint 0705.1574v1}.
+\bibitem{Buhrman}
+Harry Buhrman, Richard Cleve, Monique Laurent, Noah Linden,
+Alexander Schrijver and Falk Unger,
+\emph{New Limits on Fault-Tolerant Quantum Computation},
+\href{https://arxiv.org/abs/quant-ph/0604141v2}{arXiv preprint quant-ph/0604141v2}.
+\bibitem{Dinh}
+Linh Dinh, \emph{Clifford-Cyclotomic Circuits},
+Dalhousie University, 2025.
+\href{https://dalspace.library.dal.ca/bitstreams/c3b9c5c0-a8e3-4832-8a45-c874835c79c7/download}{Thesis}.
+\bibitem{DinhRoss}
+Linh Dinh and Neil J. Ross,
+\emph{Contributions to the Theory of Clifford-Cyclotomic Circuits},
+\href{https://arxiv.org/abs/2508.14674}{arXiv preprint 2508.14674}.
+\bibitem{Forest}
+Simon Forest, David Gosset, Vadym Kliuchnikov and David McKinnon,
+\emph{Exact synthesis of single-qubit unitaries over Clifford-cyclotomic gate sets},
+\href{https://arxiv.org/abs/1501.04944v2}{arXiv preprint 1501.04944v2}.
+\bibitem{Ong}
+Lawrence Ong,
+\emph{Optimal Finite-Length and Asymptotic Index Codes for Five or Fewer Receivers},
+\href{https://arxiv.org/abs/1606.05982v2}{arXiv preprint 1606.05982v2}.
+\end{thebibliography}
+\end{document}
