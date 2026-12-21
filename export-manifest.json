@@ -1,5 +1,5 @@
 {
-  "content_sha256": "6b835866dd1511d7081fcd539a4808d3e68aae90de49e8965f82970584032315",
+  "content_sha256": "c7202db5db72f35f37477d8ff99202c39b983e9e625241ac793bf788dc3e263e",
   "excluded_path_count": 3,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,17 +52,17 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "e9447bdc710aaf44b6e16a4c352f1ad96837ff22f1820d9c2460b8de0c2bcb35",
+      "sha256": "965c22b10290cb52d7b5f3aad16e1db75aa9f33743ba97b97ef12064f9afe7ba",
       "source_blob": null
     },
     {
-      "bytes": 2737,
+      "bytes": 2961,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "767f4ce7fca47bbb6b8c296beb28625ccf0eae05bb5d8e2131ac3309dca0a79e",
-      "source_blob": "ccc6ec14af34731da1f2e81c7745d7eb1c9e4afe"
+      "sha256": "ae9c0296f22128eb575420e5a77102f8b631ffd63f0a4cd57d05666ddf2bc932",
+      "source_blob": "894c6ff57da5fe8ae5b284c0e965fc20b1156b24"
     },
     {
       "bytes": 567,
@@ -198,6 +198,15 @@
       "role": "manuscript-source",
       "sha256": "4f43baf6581ea30075e343a3bafb6328b751c1ca16d27b322fb1e81a150cabc6",
       "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
+    },
+    {
+      "bytes": 154,
+      "mode": "100644",
+      "path": "release-history.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "cfa997ff21a073ccb2e7b4fcc41e6be2cf124af4e7ec3f13618d1f0f7bbb2ffb",
+      "source_blob": "ef85d4e1b867d3620ee7808ce224ef6e05933324"
     }
   ],
   "github": "tavisrudd/phase-deletion",

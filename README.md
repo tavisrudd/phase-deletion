@@ -1,5 +1,7 @@
 # Linear Broadcasts from Quantum Circuits with Odd Prime-Power Phases
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25503347-blue.svg)](https://doi.org/10.5281/zenodo.25503347) · Originally published 2026-12-21 ([10.5281/zenodo.25503348](https://doi.org/10.5281/zenodo.25503348))
+
 Tavis Rudd · December 2026
 
 [Read the paper (PDF)](https://tavisrudd.github.io/phase-deletion/main.pdf) · [Source](main.tex)
