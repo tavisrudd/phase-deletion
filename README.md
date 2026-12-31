@@ -16,7 +16,7 @@ The proof uses the overlap of two messages and their squared distance. After the
 
 ## Rebuild
 
-Run `nix develop .#manuscript --command make pdf` to rebuild the paper. Run `nix develop .#manuscript --command make check` to rebuild it in a temporary directory and compare it byte for byte with the included PDF.
+Run `nix develop path:./toolchain#manuscript --command make pdf` to rebuild the paper. Run `nix develop path:./toolchain#manuscript --command make check` to rebuild it in a temporary directory and compare it byte for byte with the included PDF.
 
 Open [the parity example](interactive/decoding.html) in a browser to test which answers a receiver can recover. Run `make standalone` after editing the decoder in `interactive/figure.js` to refresh the offline copy. The `check` target verifies that the two agree.
 
